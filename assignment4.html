@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile Page</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f6f9;
+      padding:20px;
+    }
+
+    .container{
+      max-width:900px;
+      margin:auto;
+      background:white;
+      padding:25px;
+      border-radius:10px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+      color:#333;
+    }
+
+    .profile{
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    .profile img{
+      width:150px;
+      height:150px;
+      border-radius:50%;
+      border:4px solid #007bff;
+      margin-bottom:10px;
+    }
+
+    .details p{
+      margin:8px 0;
+      font-size:18px;
+    }
+
+    h2{
+      margin:20px 0 10px;
+      color:#007bff;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+    }
+
+    table, th, td{
+      border:1px solid #ccc;
+    }
+
+    th{
+      background:#007bff;
+      color:white;
+    }
+
+    th, td{
+      padding:12px;
+      text-align:center;
+    }
+
+    ul, ol{
+      margin-left:25px;
+      margin-top:10px;
+    }
+
+    li{
+      margin:8px 0;
+    }
+
+    form{
+      margin-top:15px;
+    }
+
+    .form-group{
+      margin-bottom:15px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:5px;
+      font-weight:bold;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:5px;
+      font-size:16px;
+    }
+
+    button{
+      background:#007bff;
+      color:white;
+      border:none;
+      padding:12px 20px;
+      border-radius:5px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    button:hover{
+      background:#0056b3;
+    }
+
+    #message{
+      margin-top:15px;
+      font-weight:bold;
+      color:green;
+    }
+
+    @media(max-width:768px){
+
+      .container{
+        padding:15px;
+      }
+
+      table{
+        font-size:14px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Student Profile</h1>
+
+    <!-- Profile Section -->
+    <div class="profile">
+
+      <img 
+        src="https://www.magnific.com/free-photo/young-student-woman-wearing-denim-jacket-eyeglasses-holding-colorful-folders-showing-thumb-up-pink_13136120.htm#fromView=keyword&page=1&position=0&uuid=9302f1a2-c596-4960-8ba7-3a2bd75f51aa&query=Student"
+        alt="Student Image"
+      >
+
+      <div class="details">
+        <p><strong>Name:</strong> John Doe</p>
+        <p><strong>Roll Number:</strong> 101</p>
+        <p><strong>Email:</strong> john@example.com</p>
+        <p><strong>Course:</strong> BCA</p>
+      </div>
+
+    </div>
+
+    <!-- Qualification Table -->
+    <h2>Educational Qualifications</h2>
+
+    <table>
+
+      <tr>
+        <th>Qualification</th>
+        <th>Institute</th>
+        <th>Year</th>
+        <th>Percentage</th>
+      </tr>
+
+      <tr>
+        <td>10th</td>
+        <td>ABC School</td>
+        <td>2020</td>
+        <td>85%</td>
+      </tr>
+
+      <tr>
+        <td>12th</td>
+        <td>XYZ College</td>
+        <td>2022</td>
+        <td>88%</td>
+      </tr>
+
+    </table>
+
+    <!-- Hobbies -->
+    <h2>Hobbies</h2>
+
+    <ul>
+      <li>Coding</li>
+      <li>Reading Books</li>
+      <li>Playing Cricket</li>
+      <li>Listening to Music</li>
+    </ul>
+
+    <!-- Daily Schedule -->
+    <h2>Daily Schedule</h2>
+
+    <ol>
+      <li>Wake up at 6 AM</li>
+      <li>Attend Classes</li>
+      <li>Practice Coding</li>
+      <li>Complete Assignments</li>
+      <li>Sleep at 10 PM</li>
+    </ol>
+
+    <!-- Contact Form -->
+    <h2>Contact Form</h2>
+
+    <form onsubmit="submitForm(event)">
+
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="textMessage" rows="5" placeholder="Enter your message"></textarea>
+      </div>
+
+      <button type="submit">
+        Submit
+      </button>
+
+    </form>
+
+    <p id="message"></p>
+
+  </div>
+
+  <script>
+
+    function submitForm(event){
+
+      event.preventDefault();
+
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let textMessage = document.getElementById("textMessage").value;
+
+      if(name === "" || email === "" || textMessage === ""){
+        alert("Please fill all fields");
+        return;
+      }
+
+      document.getElementById("message").innerHTML =
+        "Form submitted successfully!";
+
+      document.querySelector("form").reset();
+
+    }
+
+  </script>
+
+</body>
+</html>
